@@ -1,0 +1,9 @@
+{
+  "name": "handoff-kit",
+  "version": "1.0.0",
+  "description": "Hand a task to the next agent session with done criteria it can check, then close it against them.",
+  "license": "MIT",
+  "author": {
+    "name": "dennis7676"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "directory": "handoffs",
+  "language": "en",
+  "session_env": [
+    "CLAUDE_CODE_SESSION_ID"
+  ]
+}

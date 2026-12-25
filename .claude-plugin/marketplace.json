@@ -1,0 +1,14 @@
+{
+  "name": "handoff-kit-catalog",
+  "owner": {
+    "name": "dennis7676"
+  },
+  "description": "Hand a task to the next agent session with done criteria it can check, then close it against them.",
+  "plugins": [
+    {
+      "name": "handoff-kit",
+      "source": "./plugins/handoff-kit",
+      "description": "Hand a task to the next agent session with done criteria it can check, then close it against them."
+    }
+  ]
+}

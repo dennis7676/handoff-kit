@@ -1,0 +1,58 @@
+{
+  "id": "20260105-1840-rename-exports",
+  "receiver": "example-session-2",
+  "taken": "2026-01-07T09:10:00+09:00",
+  "closed": "2026-01-07T09:45:00+09:00",
+  "document": [
+    "# Rename the export files",
+    "",
+    "## Goal",
+    "Name every export file by date so the monthly report can find it.",
+    "",
+    "## Reason",
+    "- The session is almost out of context. The script is done and the old files are not renamed yet.",
+    "- source: `docs/export-plan.md`",
+    "",
+    "## Done when",
+    "- [ ] Rename the old files | check: the export works well | result:",
+    "- [ ] Keep every file | check: `ls exports` shows 12 names | result:",
+    "",
+    "## Session id",
+    "- example-session-1",
+    "",
+    "## Where it stands",
+    "- `rename.py` is written and saved. It is not committed.",
+    "- `exports` holds 12 files with the old names.",
+    "",
+    "## Next steps",
+    "- [ ] Run `rename.py` on a copy of `exports`",
+    "",
+    "## Start prompt",
+    "Run `rename.py` on a copy of `exports`, compare the 12 names with `docs/export-plan.md`, then rename the originals.",
+    "",
+    "## Log",
+    "- 2026-01-05T18:40:00+09:00 | created | example-session-1"
+  ],
+  "rewrite": [
+    "check: the export works well",
+    "check: `python3 rename.py --dry-run` prints 0 files to rename"
+  ],
+  "results": [
+    [
+      "- [ ] Rename the old files",
+      "- [x] Rename the old files"
+    ],
+    [
+      "0 files to rename | result:",
+      "0 files to rename | result: printed 0 at 09:32"
+    ],
+    [
+      "- [ ] Keep every file",
+      "- [x] Keep every file"
+    ],
+    [
+      "12 names | result:",
+      "12 names | result: 12 names at 09:33"
+    ]
+  ]
+}
