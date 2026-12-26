@@ -56,6 +56,12 @@ class HandoffTest(unittest.TestCase):
         self.addCleanup(env.stop)
         self.cfg = settings.load(str(self.root))
 
+    def test_missing_folder_says_what_to_do(self):
+        with self.assertRaisesRegex(ValueError, "Run setup --directory"):
+            settings.load()
+        with self.assertRaisesRegex(ValueError, "Folder not found: .*absent"):
+            settings.load(str(self.root / "absent"))
+
     def put(self, text=FILLED, ident="20260101-1000-sample"):
         path = self.root / (ident + ".md")
         path.write_text(text, encoding="utf-8")

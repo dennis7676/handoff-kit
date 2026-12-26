@@ -2,16 +2,39 @@
 
 [한국어](README.md)
 
-Use this when a coding agent runs out of context and you have to move to a new session, or when you pass the work to another agent or another computer. The tool creates a handoff file and judges its form. The receiving session takes one from the waiting list, writes a result for every done criterion, and closes it. A handoff is not a summary of the last conversation. It is a task the next session can close.
+**Pass your work to a new session or another agent with a clear finish line, not just a summary.**
+
+![Rewriting a handoff so that anyone can check the finish line](docs/overview.svg)
+
+## When to use it
+
+- A conversation with your agent got too long and you must start a new session.
+- You want another agent or another computer to finish the work.
+- Handed-over tasks pile up because nobody knows whether they are done.
+
+## Get started
+
+1. In a terminal on a computer with Claude Code, run two lines.
+
+<pre>claude plugin marketplace add dennis7676/handoff-kit
+claude plugin install handoff-kit@handoff-kit-catalog</pre>
+
+2. Open a new session, type `/handoff-kit:handoff-kit` and say: **"Hand this work over to the next session"**
+3. You get one file with the goal, the done criteria and a prompt to paste. In the new session, say "Pick up the waiting handoff". It closes only when every criterion has a result.
+
+A handoff is not a summary of the last conversation. It is a task the next session can close.
 
 ## Try it in 30 seconds
 
-From the project root, run the synthetic example. It takes one made-up handoff from start to finish in a temporary folder and reads nothing else on your computer.
+You can look before you install. Download the repository and, from its root, run the synthetic example. It takes one made-up handoff from start to finish in a temporary folder and reads nothing else on your computer.
 
 ```sh
 tool=plugins/handoff-kit/scripts/main.py
 python3 "$tool" example
 ```
+
+<details>
+<summary>Show the full example output</summary>
 
 ```text
 [1] check
@@ -60,6 +83,8 @@ Line | Met | Action | Result
 Closed at 2026-01-07T09:45:00+09:00 by example-session-2
 ```
 
+</details>
+
 In step 1, "the export works well" fails because two readers could judge it differently. In step 5, the handoff stays open because the results are empty.
 
 ## Why a summary is not enough
@@ -94,6 +119,8 @@ Write one action per line, in this form.
 ```
 
 ## Install
+
+The quickest way is the two lines in [Get started](#get-started). Below is how to use a downloaded copy.
 
 Clone or unzip the project on macOS or Linux. Use Python 3.9 or newer. No additional packages are required. Other coding agents can run the same commands.
 
@@ -196,7 +223,8 @@ With Git, run `git pull --ff-only`. With a ZIP, unpack the new release into a ne
 - "no check" means the line is not in the expected form. It needs both "| check:" and "| result:".
 - "Keep the Log section last" means another section follows Log. Move Log to the end.
 - If a file is missing from the list, check its name. Only names in the form the tool creates are shown.
-- For a path error, check that the folder exists. In a new terminal, set the tool variable from the example again.
+- "No folder is set yet" means setup has not run. Follow "Set up your folder" first.
+- "Folder not found" means the folder does not exist. Create it or choose another one. In a new terminal, set the tool variable from the example again.
 
 ## Related documents
 

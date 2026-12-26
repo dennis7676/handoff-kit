@@ -1,7 +1,7 @@
 {
   "name": "handoff-kit",
-  "version": "1.0.0",
-  "description": "Hand a task to the next agent session with done criteria it can check, then close it against them.",
+  "version": "1.0.1",
+  "description": "Pass unfinished work to a new agent session with a clear finish line, not just a summary.",
   "license": "MIT",
   "author": {
     "name": "dennis7676"
